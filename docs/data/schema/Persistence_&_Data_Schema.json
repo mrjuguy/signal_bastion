@@ -1,0 +1,94 @@
+{
+  "meta_schema_version": "2.0.1",
+  "project": "Signal Bastion",
+  "generated_at": "2024-05-21T14:30:00Z",
+  "notes": "Defines strict typing for Save/Load operations. All Integers are absolute.",
+  "global_profile": {
+    "player_id": "UUID_v4",
+    "total_playtime_seconds": "Integer",
+    "legacy_tier": {
+      "current_level": "Integer (0-100)",
+      "total_prestige_points": "Integer",
+      "unlocked_blueprints": [
+        "TECH_TURRET_T2_RAILGUN",
+        "TECH_EXOSUIT_HEAVY",
+        "TECH_BUILDING_REFINERY_V2"
+      ]
+    },
+    "hall_of_fame": [
+      {
+        "citizen_uid": "String",
+        "original_name": "String",
+        "vocation_class": "Enum(SAPPER, MEDIC, MARKSMAN)",
+        "retired_at_level": "Integer (Max 50)",
+        "active_global_buff_id": "BUFF_PURITY_TIER_2",
+        "buff_value_float": 0.02
+      }
+    ]
+  },
+  "active_session_snapshot": {
+    "session_id": "UUID_v4",
+    "host_is_listen_server": true,
+    "world_seed": 84729104,
+    "difficulty_multiplier": 1.5,
+    "current_signal_progress": 42.5,
+    "time_of_day_seconds": 43200,
+    "economy_state": {
+      "vault_resources": {
+        "RES_01_SCRAP": 450,
+        "RES_02_LEAD": 120,
+        "RES_03_BIO_SLUDGE": 80
+      },
+      "current_power_draw": 1500,
+      "current_power_capacity": 2000
+    },
+    "building_registry": [
+      {
+        "instance_id": "BLD_10024",
+        "type_id": "CORE_COMMAND_V1",
+        "grid_position": {
+          "x": 50,
+          "y": 50,
+          "z": 0
+        },
+        "rotation_yaw": 90,
+        "health_current": 5000,
+        "health_max": 5000,
+        "heat_level_current": 15.5,
+        "is_active": true
+      },
+      {
+        "instance_id": "BLD_10025",
+        "type_id": "TURRET_BALLISTIC_T1",
+        "grid_position": {
+          "x": 52,
+          "y": 48,
+          "z": 0
+        },
+        "rotation_yaw": 180,
+        "health_current": 450,
+        "health_max": 500,
+        "heat_level_current": 88.2,
+        "ammo_count": 45,
+        "target_priority_mode": "TARGET_NEAREST"
+      }
+    ],
+    "citizen_roster": [
+      {
+        "citizen_uid": "NPC_992",
+        "name": "Jaxon 'Mule' Vane",
+        "vocation": "LABORER",
+        "mastery_level": 14,
+        "current_task_id": "TASK_HAUL_SCRAP",
+        "assigned_building_id": "BLD_10024",
+        "traits": [
+          "TRAIT_STRONG_BACK",
+          "TRAIT_NIGHT_OWL"
+        ],
+        "status_effects": [
+          "STATUS_TIRED"
+        ]
+      }
+    ]
+  }
+}
