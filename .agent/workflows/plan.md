@@ -9,9 +9,9 @@ description: Scans the codebase first, then interviews the user to generate a PR
    - **Action**: Run `git checkout main && git pull origin main`.
    - **Action**: Read `specs/tech-stack.md` and `.agent/skills/codebase-awareness/SKILL.md`.
    - **Skill Loading**: Based on the tech stack, also read:
-     - `.agent/skills/python-asyncio/SKILL.md` (Core Engine)
-     - `.agent/skills/docker-dev/SKILL.md` (Infrastructure)
-     - `.agent/skills/web-scraping/SKILL.md` (Data Ingest)
+     - `.agent/skills/unreal-engine/SKILL.md` (Core Engine & Blueprint)
+     - `.agent/skills/game-cpp/SKILL.md` (C++ Standards)
+     - `.agent/skills/testing-standards/SKILL.md` (Automation)
      - `.agent/skills/systems-designer/SKILL.md` (Game Logic/Balancing)
      - `.agent/skills/technical-artist/SKILL.md` (Assets & Shaders)
 

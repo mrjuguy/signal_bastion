@@ -17,11 +17,10 @@ description: The Decision Engine - Determines whether to delegate to Heavy Coder
 
 3. **Context Warm-up (Codebase Awareness)**
    - **Skill Loading**: Read relevant skills based on the task:
-     - Core Logic: `.agent/skills/python-asyncio/SKILL.md`
-     - Infrastructure: `.agent/skills/docker-dev/SKILL.md`
-     - Data Ingest: `.agent/skills/web-scraping/SKILL.md`
+     - Core Logic: `.agent/skills/unreal-engine/SKILL.md` & `.agent/skills/game-cpp/SKILL.md`
      - Logic & Math: `.agent/skills/systems-designer/SKILL.md` (Gatekeeper)
      - Visuals & Shaders: `.agent/skills/technical-artist/SKILL.md` (Gatekeeper)
+     - Testing: `.agent/skills/testing-standards/SKILL.md`
    - **Action**: Locate relevant code *before* deciding on complexity.
    - **Tools**: Use `find_by_name` or `grep_search` to find related files/functions.
    - **Goal**: Do we already have a utility for this? Is there a similar pattern?
