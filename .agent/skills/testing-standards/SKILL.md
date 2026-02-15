@@ -1,39 +1,41 @@
 ---
 name: testing-standards
-description: Standards for writing Python tests (Pytest).
+description: Standards for Automation Testing within Unreal Engine (C++/Blueprint), NOT Python.
 ---
 
-# Testing Strategy
+# Unreal Engine Testing Standards
 
-## Philosophy
+## 1. Test Framework
 
-- **Unit Tests**: Test logic in isolation (e.g., probability conversion).
-- **Integration Tests**: Test database/API interactions (mocked).
-- **Async Tests**: Use `pytest-asyncio` markers.
+- **Primary Tool**: **Unreal Automation Framework** (Session Frontend -> Automation).
+- **Test Categories**:
+  - `EAutomationTestFlags::EditorContext`: Requires Editor (Assets open).
+  - `EAutomationTestFlags::ClientContext`: PIE/Simulate.
+  - `EAutomationTestFlags::ProductFilter`: Categorized as "Functional/Smoke/Product".
 
-## Preferred Tools
+## 2. Test Structure (C++)
 
-- **Framework**: `pytest`
-- **Async support**: `pytest-asyncio`
-- **Mocking**: `unittest.mock` or `pytest-mock`.
+- Define tests using `IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMyTestNamespacedClassName, "Project.Category.TestName", EAutomationTestFlags::EditorContext | ...)`
+- **Assertions**:
+  - `TestTrue("Message", Condition)`
+  - `TestFalse("Message", Condition)`
+  - `TestEqual("Message", Actual, Expected)`
+  - `TestNotNull("Message", ObjectPtr)`
 
-## Rules
+## 3. Blueprint Automation
 
-1. **Async Marking**: Mark async tests with `@pytest.mark.asyncio`.
+- Use **Functional Test Actor** (`AFunctionalTest`).
+- Extend `FunctionalTest` in Blueprint.
+- Use `BeginPlay` -> Setup -> `OnTick` / `Wait` -> Assert -> `FinishTest(Passed/Failed)`.
 
-   ```python
-   @pytest.mark.asyncio
-   async def test_something():
-       result = await call_async_func()
-       assert result == expected
-   ```
+## 4. CI/CD Integration
 
-2. **Mocking External APIs**:
-   - NEVER call the real Kalshi or CME API in tests.
-   - Use `mock.patch` to return fake JSON responses.
+- Run tests via Command Line:
+  - `UnrealEditor-Cmd.exe "Project.uproject" -ExecCmds="Automation RunTests Project.Category; Quit" -log`
+- Fail build if any `Error` is logged.
 
-3. **Fixture Usage**:
-   - Use `conftest.py` for shared fixtures (e.g., test DB session, fake data).
+## 5. Scope
 
-4. **Empty Suite Trap**:
-   - Always ensure at least one test file exists (e.g., `tests/test_health.py`) to prevent CI failure.
+- **Smoke Tests**: Does the map load? Does the player pawn spawn?
+- **Logic Tests**: Does `TakeDamage()` reduce HP correctly?
+- **Replication Tests**: Does Client B see what Server A did? (Requires Multi-Process PIE tests).

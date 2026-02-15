@@ -5,10 +5,10 @@ description: Spawns a sub-agent to audit recent changes and generate a permanent
 # Code Review Workflow
 
 1. **The Gatekeeper**
-   - **Action**: Run `ruff check . && mypy . && pytest`.
+   - **Action**: Attempt to Compile the project (or run `UnrealEditor-Cmd.exe` smoke tests if available).
    - **Logic**:
-     - IF this output contains errors or the command fails, **STOP IMMEDIATELY**.
-     - Display the errors to the User.
+     - IF the build fails or tests crash, **STOP IMMEDIATELY**.
+     - Display the build errors to the User.
      - Do NOT spawn the child agent.
 
 2. **The Context**
@@ -31,6 +31,8 @@ description: Spawns a sub-agent to audit recent changes and generate a permanent
      - **Special Instruction**: If ECON formulas are involved, run a simulation script (Python/JS) to "playtest" the math for breaks.
    - **Prompt**:
      - **Rules**: Content of `.agent/skills/code-review/SKILL.md`.
+     - **Engine**: Content of `.agent/skills/unreal-engine/SKILL.md`.
+     - **Language**: Content of `.agent/skills/game-cpp/SKILL.md`.
      - **Systems**: Content of `.agent/skills/systems-designer/SKILL.md`.
      - **Visuals**: Content of `.agent/skills/technical-artist/SKILL.md`.
      - **Design Specs**: Content of `specs/DESIGN.md` (if it exists).
